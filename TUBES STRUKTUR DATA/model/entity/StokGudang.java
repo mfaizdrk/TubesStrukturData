@@ -10,4 +10,26 @@ public class StokGudang {
         this.namaBantuan = namaBantuan;
         this.jumlahStok = jumlahStok;
     }
+
+    public String getIdBantuan() {
+        return idBantuan;
+    }
+
+    public String getNamaBantuan() {
+        return namaBantuan;
+    }
+
+    public void setNamaBantuan(String namaBantuan) {
+        this.namaBantuan = namaBantuan;
+    }
+
+    public int getJumlahStok() {
+        return jumlahStok;
+    }
+
+    public void setJumlahStok(int jumlahStok) {
+        this.jumlahStok = jumlahStok;
+    }
+
+    
 }

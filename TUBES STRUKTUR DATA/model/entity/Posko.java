@@ -12,5 +12,35 @@ public class Posko {
         this.alamat = alamat;
         this.jumlahPengungsi = jumlahPengungsi;
     }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getNama() {
+        return nama;
+    }
+
+    public void setNama(String nama) {
+        this.nama = nama;
+    }
+
+    public String getAlamat() {
+        return alamat;
+    }
+
+    public void setAlamat(String alamat) {
+        this.alamat = alamat;
+    }
+
+    public int getJumlahPengungsi() {
+        return jumlahPengungsi;
+    }
+
+    public void setJumlahPengungsi(int jumlahPengungsi) {
+        this.jumlahPengungsi = jumlahPengungsi;
+    }
     
+    
+
 }

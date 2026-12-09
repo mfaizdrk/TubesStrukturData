@@ -15,4 +15,42 @@ public class JenisBantuan {
         this.prioritas = prioritas;
     }
 
+    public String getIdBantuan() {
+        return idBantuan;
+    }
+
+    public String getNamaBantuan() {
+        return namaBantuan;
+    }
+
+    public void setNamaBantuan(String namaBantuan) {
+        this.namaBantuan = namaBantuan;
+    }
+
+    public int getJumlahDiminta() {
+        return jumlahDiminta;
+    }
+
+    public void setJumlahDiminta(int jumlahDiminta) {
+        this.jumlahDiminta = jumlahDiminta;
+    }
+
+    public int getJumlahTersalur() {
+        return jumlahTersalur;
+    }
+
+    public void setJumlahTersalur(int jumlahTersalur) {
+        this.jumlahTersalur = jumlahTersalur;
+    }
+
+    public int getPrioritas() {
+        return prioritas;
+    }
+
+    public void setPrioritas(int prioritas) {
+        this.prioritas = prioritas;
+    }
+
+    
+
 }
