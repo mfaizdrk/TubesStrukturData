@@ -50,7 +50,6 @@ public class JenisBantuan {
     public void setPrioritas(int prioritas) {
         this.prioritas = prioritas;
     }
-
     
 
 }
