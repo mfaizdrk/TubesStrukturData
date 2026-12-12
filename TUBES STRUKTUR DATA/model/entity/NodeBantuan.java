@@ -7,4 +7,20 @@ public class NodeBantuan {
         this.data = data;
         this.next = null;
     }
+
+    public NodeBantuan getNext(){
+        return next;
+    }
+
+    public void setNext(NodeBantuan next){
+        this.next = next;
+    }
+
+    public JenisBantuan getData(){
+        return data;
+    }
+
+    public void setData(JenisBantuan data){
+        this.data = data;
+    }
 }
