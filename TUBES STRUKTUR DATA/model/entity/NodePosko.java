@@ -11,4 +11,28 @@ public class NodePosko {
         this.next = null;
         this.bantuan = new ListBantuan();
     }
+
+    public NodePosko getNext() {
+        return next;
+    }
+
+    public void setNext(NodePosko next) {
+        this.next = next;
+    }
+
+    public Posko getData() {
+        return data;
+    }
+
+    public void setData(Posko data) {
+        this.data = data;
+    }
+
+    public ListBantuan getBantuan() {
+        return bantuan;
+    }
+
+    public void setBantuan(ListBantuan bantuan) {
+        this.bantuan = bantuan;
+    }
 }
