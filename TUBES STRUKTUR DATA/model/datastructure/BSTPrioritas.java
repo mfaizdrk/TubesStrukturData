@@ -47,9 +47,6 @@ public class BSTPrioritas implements IBSTPrioritas{
     }
     private NodeBST deleteRec(NodeBST current, JenisBantuan bantuan, Posko posko, int[] status){
         if(current != null){
-            int prioritasTarget = bantuan.getPrioritas();
-            int priotitasSekarang = getPrioritasNode(current);
-
             if(isNodeCocok(current, bantuan, posko)){
                 status[0] = 1;
                 if(current.getLeft() == null && current.getRight() == null){
@@ -60,15 +57,16 @@ public class BSTPrioritas implements IBSTPrioritas{
                     current = current.getLeft();
                 } else {
                     NodeBST suksesor = cariMinNode(current.getRight());
-                    current.setData(suksesor.getData());
+                    current.setBantuan(suksesor.getBantuan());
                     current.setPosko(suksesor.getPosko());
                     current.setRight(hapusNodeTertentu(current.getRight(), suksesor));
                 }
-            } else if (prioritasTarget < priotitasSekarang) {
-                current.setLeft(deleteRec(current.getLeft(), bantuan, posko, status));
             } else {
-                current.setLeft(deleteRec(current.getLeft(), bantuan, posko, status));
-                if(status[0] == 0){
+                int prioritasTarget = bantuan.getPrioritas();
+                int priotitasSekarang = getPrioritasNode(current);
+                if (prioritasTarget < priotitasSekarang) {
+                    current.setLeft(deleteRec(current.getLeft(), bantuan, posko, status));
+                } else {
                     current.setRight(deleteRec(current.getRight(), bantuan, posko, status));
                 }
             }
@@ -78,7 +76,7 @@ public class BSTPrioritas implements IBSTPrioritas{
     private NodeBST hapusNodeTertentu(NodeBST current, NodeBST target){
         if(current != null && target != null){
             if(current == target){
-                if(current.getLeft() == null & current.getRight() == null){
+                if(current.getLeft() == null && current.getRight() == null){
                     current = null;
                 } else if (current.getLeft() == null){
                     current = current.getRight();
@@ -86,7 +84,7 @@ public class BSTPrioritas implements IBSTPrioritas{
                     current = current.getLeft();
                 } else {
                     NodeBST suksesor = cariMinNode(current.getRight());
-                    current.setData(suksesor.getData());
+                    current.setBantuan(suksesor.getBantuan());
                     current.setPosko(suksesor.getPosko());
                     current.setRight(hapusNodeTertentu(current.getRight(), suksesor));
                 }
@@ -208,8 +206,8 @@ public class BSTPrioritas implements IBSTPrioritas{
     private void preOrderRec(NodeBST current){
         if (current != null) {
             System.out.println(cetak(current));
-            inOrderRec(current.getLeft());
-            inOrderRec(current.getRight());
+            preOrderRec(current.getLeft());
+            preOrderRec(current.getRight());
         }
     }
 
@@ -218,27 +216,27 @@ public class BSTPrioritas implements IBSTPrioritas{
     }
     private void postOrderRec(NodeBST current){
         if (current != null) {
-            inOrderRec(current.getLeft());
-            inOrderRec(current.getRight());
+            postOrderRec(current.getLeft());
+            postOrderRec(current.getRight());
             System.out.println(cetak(current));
         }
     }
 
     private int getPrioritasNode(NodeBST node) {
         int prioritas = 0;
-        if (node != null && node.getData() != null) {
-            prioritas = node.getData().getPrioritas();
+        if (node != null && node.getBantuan() != null) {
+            prioritas = node.getBantuan().getPrioritas();
         }
         return prioritas;
     }
 
     private boolean isNodeCocok(NodeBST node, JenisBantuan bantuan, Posko posko){
         boolean cocok = false;
-        if(node != null && node.getData() != null && node.getPosko() != null){
-            boolean bantuanSama = (node.getData() == bantuan) || 
-                            (node.getData().getIdBantuan() != null &&
+        if(node != null && node.getBantuan() != null && node.getPosko() != null){
+            boolean bantuanSama = (node.getBantuan() == bantuan) || 
+                            (node.getBantuan().getIdBantuan() != null &&
                             bantuan.getIdBantuan() != null &&
-                            node.getData().getIdBantuan().equalsIgnoreCase(bantuan.getIdBantuan()));
+                            node.getBantuan().getIdBantuan().equalsIgnoreCase(bantuan.getIdBantuan()));
 
             boolean poskoSama = (node.getPosko() == posko) ||
                             (node.getPosko().getId() != null &&
@@ -252,9 +250,9 @@ public class BSTPrioritas implements IBSTPrioritas{
 
     private String cetak(NodeBST node){
         String teks = "-";
-        if (node != null && node.getData() != null && node.getPosko() != null) {
-            teks = node.getData().getNamaBantuan()
-                    + " (Prioritas: " + node.getData().getPrioritas() + ")"
+        if (node != null && node.getBantuan() != null && node.getPosko() != null) {
+            teks = node.getBantuan().getNamaBantuan()
+                    + " (Prioritas: " + node.getBantuan().getPrioritas() + ")"
                     + " - Posko: " + node.getPosko().getNama()
                     + " [" + node.getPosko().getId() + "]";
         }

@@ -50,7 +50,7 @@ public class ListBantuan implements IListBantuan{
     @Override
     public boolean hapusByIdBantuan(String idBantuan){
         boolean terhapus = false;
-        if(idBantuan != null && !idBantuan.isBlank() && this.head != head){
+        if(idBantuan != null && !idBantuan.isBlank() && this.head != null){
             String idDicari = idBantuan.trim();
             if(isIdCocok(this.head, idDicari)){
                 this.head = this.head.getNext();

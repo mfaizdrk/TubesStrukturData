@@ -3,11 +3,11 @@ package model.entity;
 public class NodeBST {
     NodeBST left;
     NodeBST right;
-    JenisBantuan data;
+    JenisBantuan bantuan;
     Posko posko;
 
-    public NodeBST(JenisBantuan data, Posko posko) {
-        this.data = data;
+    public NodeBST(JenisBantuan bantuan, Posko posko) {
+        this.bantuan = bantuan;
         this.posko = posko;
         this.left = null;
         this.right = null;
@@ -24,8 +24,8 @@ public class NodeBST {
     }
 
     
-    public void setData(JenisBantuan data) {
-        this.data = data;
+    public void setBantuan(JenisBantuan bantuan) {
+        this.bantuan = bantuan;
     }
 
 
@@ -42,8 +42,8 @@ public class NodeBST {
         return right;
     }
 
-    public JenisBantuan getData() {
-        return data;
+    public JenisBantuan getBantuan() {
+        return bantuan;
     }
 
     public Posko getPosko() {
