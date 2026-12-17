@@ -3,9 +3,11 @@ package model.service;
 import model.datastructure.IBSTPrioritas;
 import model.datastructure.IGudangStok;
 import model.datastructure.IListPosko;
+import model.entity.NodeBST;
 import model.entity.NodeBantuan;
 import model.entity.NodePosko;
 import model.entity.Posko;
+import java.util.*;
 
 public class DistribusiService implements IPoskoService, IGudangService {
     private IListPosko listPosko;
@@ -34,6 +36,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return berhasil;
     }
+
     @Override
     public NodePosko cariPoskoById(String idPosko) {
         NodePosko hasil = null;
@@ -42,6 +45,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return hasil;
     }
+    
     @Override
     public boolean hapusPoskoById(String idPosko) {
         boolean terhapus = false;
@@ -86,5 +90,34 @@ public class DistribusiService implements IPoskoService, IGudangService {
             jumlah = listPosko.hitungPoskoByBantuan(idBantuan.trim());
         }
         return jumlah;
+    }
+
+    @Override
+    public NodeBST lihatPermintaanPrioritasTinggi(){
+        return this.bstPrioritas.getMin();
+    }
+
+    @Override
+    public ArrayList<NodeBST> lihatPermintaanByPrioritas(int prioritas){
+        ArrayList<NodeBST> hasil = new ArrayList<>();
+        if (prioritas >= 1 && prioritas <= 3){
+            hasil = this.bstPrioritas.cariByPrioritas(prioritas);
+        }
+        return hasil;
+    }
+
+    @Override
+    public void tampilkanInOrder(){
+        this.bstPrioritas.printInOrder();
+    }
+
+    @Override
+    public void tampilkanPreOrder(){
+        this.bstPrioritas.printPreOrder();
+    }
+
+    @Override
+    public void tampilkanPostOrder(){
+        this.bstPrioritas.printPostOrder();
     }
 }
