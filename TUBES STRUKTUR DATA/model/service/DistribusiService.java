@@ -1,15 +1,15 @@
 package model.service;
 
+import java.util.*;
 import model.datastructure.IBSTPrioritas;
 import model.datastructure.IGudangStok;
 import model.datastructure.IListPosko;
+import model.entity.JenisBantuan;
 import model.entity.NodeBST;
 import model.entity.NodeBantuan;
 import model.entity.NodePosko;
 import model.entity.Posko;
-import model.entity.JenisBantuan;
 import model.entity.StokGudang;
-import java.util.*;
 
 public class DistribusiService implements IPoskoService, IGudangService {
     private IListPosko listPosko;
@@ -21,6 +21,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         this.gudangStok = gudangStok;
         this.bstPrioritas = bstPrioritas;
     }
+
     @Override
     public boolean tambahPosko(String idPosko, String namaPosko, String alamat, int jumlahPengungsi) {
         boolean berhasil = false;
@@ -47,7 +48,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return hasil;
     }
-    
+
     @Override
     public boolean hapusPoskoById(String idPosko) {
         boolean terhapus = false;
@@ -69,6 +70,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return terhapus;
     }
+
     @Override
     public NodePosko getHeadPosko() {
         NodePosko head = null;
@@ -77,6 +79,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return head;
     }
+
     @Override
     public int hitungTotalPosko() {
         int total = 0;
@@ -85,6 +88,7 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
         return total;
     }
+
     @Override
     public int hitungJumlahPoskoByBantuan(String idBantuan) {
         int jumlah = 0;
@@ -95,31 +99,31 @@ public class DistribusiService implements IPoskoService, IGudangService {
     }
 
     @Override
-    public NodeBST lihatPermintaanPrioritasTinggi(){
+    public NodeBST lihatPermintaanPrioritasTinggi() {
         return this.bstPrioritas.getMin();
     }
 
     @Override
-    public ArrayList<NodeBST> lihatPermintaanByPrioritas(int prioritas){
+    public ArrayList<NodeBST> lihatPermintaanByPrioritas(int prioritas) {
         ArrayList<NodeBST> hasil = new ArrayList<>();
-        if (prioritas >= 1 && prioritas <= 3){
+        if (prioritas >= 1 && prioritas <= 3) {
             hasil = this.bstPrioritas.cariByPrioritas(prioritas);
         }
         return hasil;
     }
 
     @Override
-    public void tampilkanInOrder(){
+    public void tampilkanInOrder() {
         this.bstPrioritas.printInOrder();
     }
 
     @Override
-    public void tampilkanPreOrder(){
+    public void tampilkanPreOrder() {
         this.bstPrioritas.printPreOrder();
     }
 
     @Override
-    public void tampilkanPostOrder(){
+    public void tampilkanPostOrder() {
         this.bstPrioritas.printPostOrder();
     }
 
@@ -203,5 +207,60 @@ public class DistribusiService implements IPoskoService, IGudangService {
             listPosko.hapusBantuanDiPosko(idPosko, idBantuan);
         }
         return true;
+    }
+
+    @Override
+    public boolean mintaBantuan(String idPosko, String idBantuan, String namaBantuan, int jumlah, int prioritas) {
+        boolean berhasil = false;
+        if (listPosko != null && idPosko != null && idPosko.trim().isEmpty() && namaBantuan != null
+                && !idBantuan.trim().isEmpty() && namaBantuan != null && !namaBantuan.trim().isEmpty()
+                && jumlah > 0 && prioritas >= 1 && prioritas <= 3) {
+            NodePosko poskoNode = listPosko.cariByIdPosko(idPosko.trim());
+            if (poskoNode != null) {
+                JenisBantuan bantuanBaru = new JenisBantuan(idBantuan.trim(), namaBantuan.trim(), jumlah, 0, prioritas);
+                berhasil = listPosko.tambahBantuanKePosko(idPosko.trim(), bantuanBaru);
+                if (berhasil && bstPrioritas != null) {
+                    bstPrioritas.insert(bantuanBaru, poskoNode.getData());
+                }
+            }
+        }
+        return berhasil;
+    }
+
+    @Override
+    public NodeBantuan cariKebutuhanBantuanById(String idPosko, String idBantuan) {
+        NodeBantuan hasil = null;
+        if (listPosko != null && idPosko != null && idPosko.trim().isEmpty() && idBantuan != null
+                && idBantuan.trim().isEmpty()) {
+            hasil = listPosko.cariBantuanDiPosko(idPosko.trim(), idBantuan.trim());
+        }
+        return hasil;
+    }
+
+    @Override
+    public boolean hapusKebutuhanBantuanById(String idPosko, String idBantuan) {
+        boolean terhapus = false;
+        if (listPosko != null && idPosko != null && !idPosko.trim().isEmpty() && idBantuan != null
+                && !idBantuan.trim().isEmpty())
+            ;
+        NodePosko poskoNode = listPosko.cariByIdPosko(idPosko.trim());
+        NodeBantuan bantuanNode = listPosko.cariBantuanDiPosko(idPosko.trim(), idBantuan.trim());
+        if (poskoNode != null && bantuanNode != null) {
+            if (bstPrioritas != null) {
+                bstPrioritas.delete(bantuanNode.getData(), poskoNode.getData());
+            }
+        }
+        return terhapus;
+    }
+
+    @Override
+    public boolean cekKebutuhanBantuan(String idPosko, String idBantuan) {
+        boolean ada = false;
+        if (listPosko != null && idPosko != null && !idPosko.trim().isEmpty() && idBantuan != null
+                && !idBantuan.trim().isEmpty()) {
+            ada = listPosko.cekBantuanDiPosko(idPosko.trim(), idBantuan.trim());
+
+        }
+        return ada;
     }
 }
