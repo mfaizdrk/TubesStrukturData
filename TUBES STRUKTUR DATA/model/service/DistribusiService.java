@@ -7,6 +7,8 @@ import model.entity.NodeBST;
 import model.entity.NodeBantuan;
 import model.entity.NodePosko;
 import model.entity.Posko;
+import model.entity.JenisBantuan;
+import model.entity.StokGudang;
 import java.util.*;
 
 public class DistribusiService implements IPoskoService, IGudangService {
@@ -119,5 +121,87 @@ public class DistribusiService implements IPoskoService, IGudangService {
     @Override
     public void tampilkanPostOrder(){
         this.bstPrioritas.printPostOrder();
+    }
+
+    @Override
+    public boolean terimaStok(String idBantuan, String namaBantuan, int jumlah) {
+        if (gudangStok == null
+                || idBantuan == null || idBantuan.isEmpty()
+                || namaBantuan == null || namaBantuan.isEmpty()
+                || jumlah <= 0) {
+            return false;
+        }
+        StokGudang stokBaru = new StokGudang(idBantuan, namaBantuan, jumlah);
+        return gudangStok.tambahAtauUpdateStok(stokBaru);
+    }
+
+    @Override
+    public boolean kurangiStok(String idBantuan, int jumlah) {
+        if (gudangStok == null
+                || idBantuan == null || idBantuan.isEmpty()
+                || jumlah <= 0) {
+            return false;
+        }
+        return gudangStok.kurangiStok(idBantuan, jumlah);
+    }
+
+    @Override
+    public StokGudang lihatDetailByIdStok(String idBantuan) {
+        if (gudangStok == null
+                || idBantuan == null || idBantuan.isEmpty()) {
+            return null;
+        }
+        return gudangStok.cariStok(idBantuan);
+    }
+
+    @Override
+    public ArrayList<StokGudang> lihatSemuaStok() {
+        if (gudangStok == null) {
+            return new ArrayList<>();
+        }
+        return gudangStok.getAllStok();
+    }
+
+    @Override
+    public boolean salurkanBantuan(String idPosko, String idBantuan, int jumlah) {
+        if (listPosko == null || gudangStok == null
+                || idPosko == null || idPosko.isEmpty()
+                || idBantuan == null || idBantuan.isEmpty()
+                || jumlah <= 0) {
+            return false;
+        }
+
+        NodePosko posko = listPosko.cariByIdPosko(idPosko);
+        NodeBantuan nodeBantuan = listPosko.cariBantuanDiPosko(idPosko, idBantuan);
+        StokGudang stok = gudangStok.cariStok(idBantuan);
+
+        if (posko == null || posko.getData() == null
+                || nodeBantuan == null || nodeBantuan.getData() == null
+                || stok == null) {
+            return false;
+        }
+
+        JenisBantuan kebutuhan = nodeBantuan.getData();
+        int sisaKebutuhan = kebutuhan.getJumlahDiminta() - kebutuhan.getJumlahTersalur();
+
+        if (sisaKebutuhan <= 0
+                || jumlah > sisaKebutuhan
+                || stok.getJumlahStok() < jumlah) {
+            return false;
+        }
+
+        if (!gudangStok.kurangiStok(idBantuan, jumlah)) {
+            return false;
+        }
+
+        kebutuhan.setJumlahTersalur(kebutuhan.getJumlahTersalur() + jumlah);
+
+        if (kebutuhan.getJumlahTersalur() >= kebutuhan.getJumlahDiminta()) {
+            if (bstPrioritas != null) {
+                bstPrioritas.delete(kebutuhan, posko.getData());
+            }
+            listPosko.hapusBantuanDiPosko(idPosko, idBantuan);
+        }
+        return true;
     }
 }
