@@ -65,20 +65,42 @@ public class ListPosko implements IListPosko {
         }
         return terhapus;
     }
+
     @Override
     public boolean tambahBantuanKePosko(String idPosko, JenisBantuan bantuan) {
         boolean berhasil = false;
         if (bantuan != null && bantuan.getIdBantuan() != null && !bantuan.getIdBantuan().trim().isEmpty()) {
             NodePosko poskoNode = cariByIdPosko(idPosko);
             if (poskoNode != null && poskoNode.getBantuan() != null) {
-                if (poskoNode.getBantuan().cariByIdBantuan(bantuan.getIdBantuan()) == null) {
+                String namaBaru = bantuan.getNamaBantuan().trim();
+                int prioritasBaru = bantuan.getPrioritas();
+
+                NodeBantuan existingNode = null;
+                NodeBantuan curr = poskoNode.getBantuan().getHead();
+                while (curr != null && existingNode == null) {
+                    JenisBantuan data = curr.getData();
+                    if (data != null && data.getNamaBantuan() != null) {
+                        String namaLama = data.getNamaBantuan().trim();
+                        if (namaLama.equalsIgnoreCase(namaBaru) && data.getPrioritas() == prioritasBaru) {
+                            existingNode = curr;
+                        }
+                    }
+                    curr = curr.getNext();
+                }
+
+                if (existingNode == null) {
                     poskoNode.getBantuan().insertLastBantuan(bantuan);
+                    berhasil = true;
+                } else {
+                    JenisBantuan existing = existingNode.getData();
+                    existing.setJumlahDiminta(existing.getJumlahDiminta() + bantuan.getJumlahDiminta());
                     berhasil = true;
                 }
             }
         }
         return berhasil;
     }
+
     @Override
     public NodeBantuan cariBantuanDiPosko(String idPosko, String idBantuan) {
         NodeBantuan hasil = null;

@@ -23,3 +23,15 @@ public class Main {
         
     }
 }
+
+/*
+Macam-macam bantuan dan id-nya
+Makanan -> id: M1
+Air Bersih -> id: A1
+Obat -> id: O1
+Tenda -> id: T1
+Selimut -> id: S1
+Genset listrik -> id: G1
+Pakaian -> id: P1
+Bahan Masak -> id: B1
+*/

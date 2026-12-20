@@ -23,6 +23,8 @@ public class Gudang implements IGudangStok {
         StokGudang old = cariStok(item.getIdBantuan());
         if (old == null) {
             stokGudang.add(item);
+        } else if (old.getIdBantuan().equalsIgnoreCase(item.getIdBantuan())){
+            return false;
         } else {
             if (item.getNamaBantuan() != null && !item.getNamaBantuan().isBlank()) {
                 old.setNamaBantuan(item.getNamaBantuan());

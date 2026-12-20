@@ -252,7 +252,8 @@ public class BSTPrioritas implements IBSTPrioritas{
         String teks = "-";
         if (node != null && node.getBantuan() != null && node.getPosko() != null) {
             teks = node.getBantuan().getNamaBantuan()
-                    + " (Prioritas: " + node.getBantuan().getPrioritas() + ")"
+                    + " (Kebutuhan Kurang: " + (node.getBantuan().getJumlahDiminta()-node.getBantuan().getJumlahTersalur()) 
+                    + " - Prioritas: " + node.getBantuan().getPrioritas() + ")"
                     + " - Posko: " + node.getPosko().getNama()
                     + " [" + node.getPosko().getId() + "]";
         }

@@ -19,16 +19,17 @@ public class MainController {
             int pilihan = view.menuUtama();
             switch (pilihan){
                 case 1:
-                    //gudangController.jalankanMenuGudang();
+                    gudangController.jalankanMenuGudang();
                     break;
                 case 2:
-                    //poskoController.jalankanMenuPosko();
+                    poskoController.jalankanMenuPosko();
                     break;
                 case 3:
                     run = false;
+                    System.out.println("Program selesai. Terima kasih.");
                     break;
                 default:
-                    view.tampilkanPesan("Pilihan tidak valid. Silakan coba lagi.");
+                    System.out.println("Pilihan tidak valid. Silakan coba lagi.");
             }
         }
     }

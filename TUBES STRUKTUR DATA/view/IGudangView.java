@@ -20,7 +20,4 @@ public interface IGudangView {
     void tampilkanDaftarPrioritasBantuan(ArrayList<NodeBST> daftarNode);
     // menampilkan kumpulan NodeBST (misalnya hasil pencarian berdasarkan level prioritas tertentu) 
     // secara berurutan.
-    
-    void tampilkanPesan(String pesan);
-
 }

@@ -19,7 +19,4 @@ public interface IPoskoView {
     
     void tampilkanDaftarBantuan(NodePosko nodePosko);
     // menampilkan seluruh daftar kebutuhan bantuan (child) yang diminta oleh satu posko tertentu (nodePosko).
-
-    void tampilkanPesan(String pesan);
-
 }
