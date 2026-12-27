@@ -11,7 +11,7 @@ public class LogistikView implements IPoskoView, IGudangView {
     }
 
     public int menuUtama() {
-        System.out.println("=== Menu Utama ===");
+        System.out.println("==== Menu Utama ====");
         System.out.println("1. Menu Gudang");
         System.out.println("2. Menu Posko");
         System.out.println("3. Keluar");
@@ -20,7 +20,7 @@ public class LogistikView implements IPoskoView, IGudangView {
 
     @Override
     public int menuGudang(){
-        System.out.println("\n=== Menu Gudang & Prioritas ===");
+        System.out.println("\n==== Menu Gudang & Prioritas ====");
         System.out.println("1. Terima / Tambah Stok");
         System.out.println("2. Kurangi Stok");
         System.out.println("3. Lihat Detail Stok by ID");
@@ -82,7 +82,7 @@ public class LogistikView implements IPoskoView, IGudangView {
         if (daftarNode == null || daftarNode.isEmpty()) {
             System.out.println("Tidak ada permintaan bantuan pada prioritas tersebut.");
         } else {
-            System.out.println("\n=== Daftar Permintaan Prioritas ===");
+            System.out.println("\n==== Daftar Permintaan Prioritas ====");
             for(int i = 0; i < daftarNode.size(); i++){
                 System.out.print((i + 1) + ". ");
                 tampilkanPrioritasBantuan(daftarNode.get(i));
@@ -93,7 +93,7 @@ public class LogistikView implements IPoskoView, IGudangView {
 
     @Override
     public int menuPosko() {
-        System.out.println("\n=== Menu Posko ===");
+        System.out.println("\n==== Menu Posko ====");
         System.out.println("1. Tambah Posko");
         System.out.println("2. Cari Posko by ID");
         System.out.println("3. Hapus Posko by ID");
