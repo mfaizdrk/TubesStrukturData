@@ -211,8 +211,8 @@ public class DistribusiService implements IPoskoService, IGudangService {
         while (daftarStok != null && i < daftarStok.size() && stok == null) {
             StokGudang item = daftarStok.get(i);
             if (item != null
-                    && item.getIdBantuan() != null
-                    && !item.getIdBantuan().trim().isEmpty()
+                    && item.getIdBantuan() != null && idBantuan.trim().equalsIgnoreCase(item.getIdBantuan().trim())
+                    && !item.getIdBantuan().trim().isEmpty() && item.getJumlahStok() > 0
                     && Character.toUpperCase(item.getIdBantuan().trim().charAt(0)) == hurufDepan) {
                 stok = item;
             }
@@ -220,6 +220,8 @@ public class DistribusiService implements IPoskoService, IGudangService {
         }
 
         if (nodeBantuan == null || nodeBantuan.getData() == null || stok == null) {
+            return false;
+        } else if (!nodeBantuan.getData().getNamaBantuan().trim().equalsIgnoreCase(stok.getNamaBantuan().trim())) {
             return false;
         }
 
